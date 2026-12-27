@@ -49,7 +49,7 @@
         const x=w*(.55+Math.random()*.5);
         const y=-20+Math.random()*h*.38;
         const speed=3.5+Math.random()*2.5;
-        shooters.push({x,y,vx:-speed*.82,vy:speed*.82,len:240+Math.random()*220,life:0,max:85+Math.random()*35});
+        shooters.push({x,y,vx:-speed*.82,vy:speed*.82,len:75+Math.random()*55,life:0,max:220+Math.random()*80});
       }
       function draw(t){
         ctx.clearRect(0,0,w,h);
@@ -66,7 +66,7 @@
             ctx.strokeStyle=gradient;ctx.lineWidth=4.5;ctx.beginPath();ctx.moveTo(m.x,m.y);ctx.lineTo(tailX,tailY);ctx.stroke();
             ctx.fillStyle='rgba(255,255,255,'+(Math.max(0,fade)*.95)+')';ctx.beginPath();ctx.arc(m.x,m.y,3.8,0,Math.PI*2);ctx.fill();
             m.x+=m.vx;m.y+=m.vy;m.life++;
-            if(m.life>m.max||m.x<-220||m.y>h+220)shooters.splice(i,1);
+            if(m.life>m.max||m.x<-220||m.y>h+220||m.x>w+220||m.y<-220)shooters.splice(i,1);
           }
         }
         if(!reduced)requestAnimationFrame(draw);
