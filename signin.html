@@ -155,7 +155,7 @@
       button.disabled=false;
       if(error){notice.textContent=error.message;return;}
       notice.textContent='Signed in successfully.';
-      showAccount(data.user);
+      window.location.replace('./');
     });
 
     document.getElementById('create-form').addEventListener('submit',async event=>{
@@ -178,7 +178,7 @@
       if(error){notice.textContent=error.message;return;}
       if(data.session && data.user){
         notice.textContent='Your account was created successfully.';
-        showAccount(data.user);
+        window.location.replace('./');
       }else{
         notice.textContent='Account created. Check your Supabase email-confirmation setting if you were not signed in automatically.';
       }
