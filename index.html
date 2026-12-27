@@ -4,54 +4,58 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#05060b">
-  <meta name="description" content="Nightfall — find your quiet beneath an endless sky.">
-  <title>Nightfall</title>
+  <meta name="description" content="Nightfall — a quieter perspective after dark.">
+  <title>Nightfall — After Dark</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{color-scheme:dark;--bg:#05060b;--text:#f3f2fa;--muted:#a4a4b6;--accent:#aaa0f5}
+    :root{color-scheme:dark;--bg:#05060b;--text:#f4f3fa;--muted:#999aaa;--accent:#b5aafa}
     *{box-sizing:border-box}
     html,body{width:100%;min-height:100%;margin:0}
     body{min-height:100svh;overflow:hidden;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}
-    .sky{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,rgba(49,48,91,.3),transparent 55%),linear-gradient(180deg,#070810 0%,#05060b 100%)}
-    #stars{position:absolute;inset:0;width:100%;height:100%;opacity:.65}
-    .glow{position:absolute;width:min(70vw,720px);aspect-ratio:1;left:50%;top:45%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(117,105,202,.13),transparent 68%);filter:blur(18px)}
-    header{position:relative;z-index:1;width:min(100% - 64px,1160px);height:82px;margin:auto;display:flex;align-items:center;justify-content:space-between}
-    .brand{display:flex;align-items:center;gap:10px;font:600 14px "Space Grotesk",sans-serif;letter-spacing:.2em}
-    .mark{width:22px;height:22px;border:1px solid rgba(190,181,255,.65);border-radius:50%;position:relative}
-    .mark:after{content:"";position:absolute;width:7px;height:7px;left:7px;top:7px;border-radius:50%;background:#b9afff;box-shadow:0 0 12px #a69aff}
-    .header-note{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#77788d}
-    main{position:relative;z-index:1;min-height:calc(100svh - 82px);display:grid;place-items:center;padding:20px 24px 80px;text-align:center}
-    .hero{width:min(100%,780px);margin-top:-35px}
-    .eyebrow{font-size:10px;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:#aaa3d3}
-    h1{margin:24px 0 18px;font:500 clamp(64px,12vw,132px)/.95 "Space Grotesk",sans-serif;letter-spacing:-.085em}
-    h1 span{display:block;background:linear-gradient(180deg,#fff 10%,#d8d6e9 65%,#9693b3);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .copy{max-width:430px;margin:0 auto;color:var(--muted);font-size:clamp(14px,1.7vw,16px);line-height:1.75}
-    .action{display:inline-flex;align-items:center;gap:12px;margin-top:30px;padding:13px 21px;border:1px solid rgba(197,190,255,.34);border-radius:999px;background:rgba(255,255,255,.045);color:#f5f3ff;font-size:12px;font-weight:500;transition:background .2s,border-color .2s,transform .2s}
-    .action:hover{background:rgba(160,148,255,.12);border-color:rgba(197,190,255,.65);transform:translateY(-2px)}
-    .action span{font-size:16px;color:#c4bbff}
-    footer{position:fixed;z-index:1;bottom:22px;left:0;width:100%;text-align:center;color:#66677a;font-size:10px;letter-spacing:.08em}
-    @media(max-width:600px){header{width:calc(100% - 40px);height:68px}.header-note{font-size:9px}main{min-height:calc(100svh - 68px);padding:10px 22px 58px}.hero{margin-top:-18px}h1{font-size:clamp(58px,16vw,92px);margin:22px 0 16px}.copy{max-width:330px;font-size:14px}.action{margin-top:25px}footer{bottom:14px}}
-    @media(max-height:600px){header{height:58px}main{min-height:calc(100svh - 58px);padding-bottom:42px}.hero{margin-top:0}h1{font-size:clamp(54px,10vh,76px);margin:14px 0}.action{margin-top:18px}footer{bottom:8px}}
-    @media(prefers-reduced-motion:reduce){.action{transition:none}}
+    .sky{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,rgba(54,51,99,.27),transparent 54%),linear-gradient(180deg,#070810 0%,#05060b 100%)}
+    #stars{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+    .glow{position:absolute;width:min(65vw,760px);aspect-ratio:1;left:50%;top:47%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(119,107,198,.12),transparent 68%);filter:blur(20px)}
+    header{position:relative;z-index:1;width:min(calc(100% - 72px),1200px);height:84px;margin:auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(226,224,255,.08)}
+    .brand{display:flex;align-items:center;gap:11px;color:#efedf9;font:600 12px "Manrope",sans-serif;letter-spacing:.22em}
+    .mark{width:20px;height:20px;border:1px solid rgba(190,181,255,.6);border-radius:50%;position:relative}
+    .mark:after{content:"";position:absolute;width:6px;height:6px;left:6px;top:6px;border-radius:50%;background:#b9afff;box-shadow:0 0 10px #a69aff}
+    .header-note{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#77788a}
+    main{position:relative;z-index:1;min-height:calc(100svh - 84px);display:grid;place-items:center;padding:24px}
+    .hero{width:100%;text-align:center;margin-top:-42px}
+    .eyebrow{display:flex;align-items:center;justify-content:center;gap:13px;color:#aaa3d3;font-size:10px;font-weight:500;letter-spacing:.25em;text-transform:uppercase}
+    .eyebrow:before,.eyebrow:after{content:"";width:25px;height:1px;background:rgba(181,170,250,.45)}
+    h1{margin:27px 0 22px;font:500 clamp(3.6rem,12.3vw,10rem)/.95 "Manrope",sans-serif;letter-spacing:-.085em;white-space:nowrap;color:#f5f3ff;text-shadow:0 8px 60px rgba(154,143,255,.12)}
+    .rule{width:38px;height:1px;margin:0 auto 20px;background:linear-gradient(90deg,transparent,#a99df2,transparent)}
+    .copy{max-width:430px;margin:0 auto;color:var(--muted);font-size:clamp(14px,1.5vw,16px);line-height:1.8;letter-spacing:.01em}
+    footer{position:fixed;z-index:1;bottom:24px;left:0;width:100%;display:flex;justify-content:center;color:#66677a;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+    @media(max-width:600px){
+      header{width:calc(100% - 40px);height:68px}.header-note{font-size:8px;letter-spacing:.1em}
+      main{min-height:calc(100svh - 68px);padding:20px}
+      .hero{margin-top:-25px}h1{font-size:clamp(3.25rem,13vw,5.4rem);letter-spacing:-.08em;margin:24px 0 20px}
+      .copy{max-width:310px;font-size:14px}footer{bottom:16px}
+    }
+    @media(max-width:360px){h1{font-size:3rem}}
+    @media(max-height:600px){header{height:58px}main{min-height:calc(100svh - 58px)}.hero{margin-top:0}h1{font-size:clamp(3rem,10vh,6rem);margin:16px 0}.copy{font-size:13px}footer{bottom:9px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
   </style>
 </head>
 <body>
   <div class="sky" aria-hidden="true"><div class="glow"></div><canvas id="stars"></canvas></div>
   <header>
     <a class="brand" href="#" aria-label="Nightfall home"><span class="mark"></span>NIGHTFALL</a>
-    <span class="header-note">A quieter kind of wonder</span>
+    <span class="header-note">A digital experience after dark</span>
   </header>
   <main>
-    <section class="hero">
+    <section class="hero" aria-labelledby="page-title">
       <div class="eyebrow">Find your quiet</div>
-      <h1><span>Into the</span><span>night.</span></h1>
-      <p class="copy">Step away from the noise. Look up, slow down, and find a little wonder in the dark.</p>
-      <a class="action" href="mailto:hello@nightfall.example">Discover Nightfall <span>↗</span></a>
+      <h1 id="page-title">NIGHTFALL</h1>
+      <div class="rule"></div>
+      <p class="copy">A quieter perspective. A little space to pause, look up, and find wonder in the dark.</p>
     </section>
   </main>
-  <footer>© <span id="year"></span> NIGHTFALL</footer>
+  <footer>© <span id="year"></span> Nightfall</footer>
   <script>
     (() => {
       const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');
@@ -61,12 +65,12 @@
         const dpr=Math.min(window.devicePixelRatio||1,2);
         w=window.innerWidth;h=window.innerHeight;
         canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-        stars=Array.from({length:Math.min(150,Math.floor(w*h/6500))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*.9+.2,a:Math.random()*.48+.12,p:Math.random()*6.28,s:Math.random()*.009+.002}));
+        stars=Array.from({length:Math.min(135,Math.floor(w*h/7200))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*.8+.2,a:Math.random()*.4+.1,p:Math.random()*6.28,s:Math.random()*.008+.002}));
         draw(0);
       }
       function draw(t){
         ctx.clearRect(0,0,w,h);
-        for(const s of stars){const pulse=reduced?1:.78+Math.sin(t*s.s+s.p)*.22;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fillStyle='rgba(224,225,255,'+(s.a*pulse)+')';ctx.fill()}
+        for(const s of stars){const pulse=reduced?1:.8+Math.sin(t*s.s+s.p)*.2;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fillStyle='rgba(224,225,255,'+(s.a*pulse)+')';ctx.fill()}
         if(!reduced)requestAnimationFrame(draw);
       }
       window.addEventListener('resize',resize,{passive:true});resize();
