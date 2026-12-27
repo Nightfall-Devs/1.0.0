@@ -10,26 +10,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{color-scheme:dark;--bg:#05060b;--text:#f4f3fa;--muted:#999aaa;--accent:#b5aafa}
+    :root{color-scheme:dark;--bg:#050505;--text:#f5f5f5;--muted:#a0a0a0;--accent:#d0d0d0}
     *{box-sizing:border-box}
     html,body{width:100%;min-height:100%;margin:0}
     body{min-height:100svh;overflow:hidden;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}
-    .sky{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,rgba(54,51,99,.27),transparent 54%),linear-gradient(180deg,#070810 0%,#05060b 100%)}
+    .sky{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,rgba(150,150,150,.13),transparent 54%),linear-gradient(180deg,#090909 0%,#050505 100%)}
     #stars{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
-    .glow{position:absolute;width:min(65vw,760px);aspect-ratio:1;left:50%;top:47%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(119,107,198,.12),transparent 68%);filter:blur(20px)}
-    header{position:relative;z-index:1;width:min(calc(100% - 72px),1200px);height:84px;margin:auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(226,224,255,.08)}
-    .brand{display:flex;align-items:center;gap:11px;color:#efedf9;font:600 12px "Manrope",sans-serif;letter-spacing:.22em}
-    .mark{width:20px;height:20px;border:1px solid rgba(190,181,255,.6);border-radius:50%;position:relative}
-    .mark:after{content:"";position:absolute;width:6px;height:6px;left:6px;top:6px;border-radius:50%;background:#b9afff;box-shadow:0 0 10px #a69aff}
-    .header-note{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#77788a}
+    .glow{position:absolute;width:min(65vw,760px);aspect-ratio:1;left:50%;top:47%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(220,220,220,.09),transparent 68%);filter:blur(20px)}
+    header{position:relative;z-index:1;width:min(calc(100% - 72px),1200px);height:84px;margin:auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.12)}
+    .brand{display:flex;align-items:center;gap:11px;color:#f2f2f2;font:600 12px "Manrope",sans-serif;letter-spacing:.22em}
+    .mark{width:20px;height:20px;border:1px solid rgba(220,220,220,.65);border-radius:50%;position:relative}
+    .mark:after{content:"";position:absolute;width:6px;height:6px;left:6px;top:6px;border-radius:50%;background: #e6e6e6;box-shadow:0 0 10px #d8d8d8}
+    .header-note{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#858585}
     main{position:relative;z-index:1;min-height:calc(100svh - 84px);display:grid;place-items:center;padding:24px}
     .hero{width:100%;text-align:center;margin-top:-42px}
-    .eyebrow{display:flex;align-items:center;justify-content:center;gap:13px;color:#aaa3d3;font-size:10px;font-weight:500;letter-spacing:.25em;text-transform:uppercase}
-    .eyebrow:before,.eyebrow:after{content:"";width:25px;height:1px;background:rgba(181,170,250,.45)}
-    h1{margin:27px 0 22px;font:500 clamp(3.6rem,12.3vw,10rem)/.95 "Manrope",sans-serif;letter-spacing:-.085em;white-space:nowrap;color:#f5f3ff;text-shadow:0 8px 60px rgba(154,143,255,.12)}
-    .rule{width:38px;height:1px;margin:0 auto 20px;background:linear-gradient(90deg,transparent,#a99df2,transparent)}
+    .eyebrow{display:flex;align-items:center;justify-content:center;gap:13px;color:#bcbcbc;font-size:10px;font-weight:500;letter-spacing:.25em;text-transform:uppercase}
+    .eyebrow:before,.eyebrow:after{content:"";width:25px;height:1px;background:rgba(220,220,220,.5)}
+    h1{margin:27px 0 22px;font:500 clamp(3.6rem,12.3vw,10rem)/.95 "Manrope",sans-serif;letter-spacing:-.085em;white-space:nowrap;color:#ffffff;text-shadow:0 8px 60px rgba(255,255,255,.09)}
+    .rule{width:38px;height:1px;margin:0 auto 20px;background:linear-gradient(90deg,transparent,#d5d5d5,transparent)}
     .copy{max-width:430px;margin:0 auto;color:var(--muted);font-size:clamp(14px,1.5vw,16px);line-height:1.8;letter-spacing:.01em}
-    footer{position:fixed;z-index:1;bottom:24px;left:0;width:100%;display:flex;justify-content:center;color:#66677a;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+    footer{position:fixed;z-index:1;bottom:24px;left:0;width:100%;display:flex;justify-content:center;color:#777777;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
     @media(max-width:600px){
       header{width:calc(100% - 40px);height:68px}.header-note{font-size:8px;letter-spacing:.1em}
       main{min-height:calc(100svh - 68px);padding:20px}
@@ -70,7 +70,7 @@
       }
       function draw(t){
         ctx.clearRect(0,0,w,h);
-        for(const s of stars){const pulse=reduced?1:.8+Math.sin(t*s.s+s.p)*.2;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fillStyle='rgba(224,225,255,'+(s.a*pulse)+')';ctx.fill()}
+        for(const s of stars){const pulse=reduced?1:.8+Math.sin(t*s.s+s.p)*.2;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fillStyle='rgba(235,235,235,'+(s.a*pulse)+')';ctx.fill()}
         if(!reduced)requestAnimationFrame(draw);
       }
       window.addEventListener('resize',resize,{passive:true});resize();
