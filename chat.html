@@ -13,8 +13,9 @@
 .message-reactions [data-add-reaction]:hover{border-style:solid;border-color:#aaa;color:#fff;background:rgba(255,255,255,.08)}
 .message-actions{gap:4px;padding:4px;border-radius:10px;background:rgba(19,19,19,.97);border-color:rgba(255,255,255,.16);backdrop-filter:blur(12px)}
 .message-actions .message-tool{min-height:28px;padding:5px 9px;border-radius:7px;background:transparent;border-color:transparent;font-size:.7rem}
-.message-actions .message-tool[data-reply-id]:before{content:"↩";font-size:.9rem;margin-right:1px}
-.message-actions .message-tool[data-reply-id]{color:#eee}
+.message-actions .message-tool[data-reply-id]:before{content:none}
+.message-actions .message-tool[data-reply-id]{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:68px;padding:6px 10px;color:#eee;line-height:1;white-space:nowrap}
+.message-actions .message-tool[data-reply-id]:hover{background:#303030;border-color:rgba(255,255,255,.18)}
 .replying{gap:12px;padding:10px 12px;margin-bottom:9px;border-color:rgba(255,255,255,.13);border-left:3px solid #ddd;border-radius:8px;background:linear-gradient(100deg,#1d1d1d,#121212);box-shadow:0 5px 18px rgba(0,0,0,.18)}
 .replying span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#d0d0d0}
 .replying button{flex:0 0 auto;padding:5px 9px;border:1px solid rgba(255,255,255,.14);border-radius:6px;background:#242424;color:#ddd;font:600 .7rem "DM Sans";transition:background .15s,border-color .15s}
