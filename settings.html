@@ -1,96 +1,90 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050505">
-  <title>Settings | Nightfall</title>
-  <link rel="icon" type="image/png" sizes="96x96" href="./favicon.png?v=4">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    *{box-sizing:border-box}
-    html,body{min-height:100%;margin:0}
-    body{min-height:100svh;background:radial-gradient(ellipse at 50% 42%,rgba(150,150,150,.13),transparent 55%),#050505;color:#f5f5f5;font-family:"DM Sans",sans-serif}
-    .top-bar{position:fixed;z-index:2;left:0;right:0;top:0;height:64px;padding:0 5vw;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.12);background:rgba(5,5,5,.58);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-    .top-logo{width:30px;height:30px;object-fit:contain}
-    .top-brand{color:#f5f5f5;text-decoration:none;font:600 .9rem/1 "Manrope",sans-serif;letter-spacing:.12em}
-    main{min-height:100svh;display:grid;place-items:center;padding:100px 22px 40px}
-    .panel{width:min(100%,460px);padding:38px;border:1px solid rgba(255,255,255,.13);border-radius:10px;background:rgba(15,15,15,.72);box-shadow:0 24px 90px rgba(0,0,0,.35)}
-    h1{margin:0 0 8px;font:600 2rem/1.15 "Manrope",sans-serif;letter-spacing:-.055em}
-    .sub{margin:0 0 30px;color:#999;font-size:.9rem}
-    .section{padding:18px 0;border-top:1px solid rgba(255,255,255,.12)}
-    .label{display:block;margin-bottom:7px;color:#888;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
-    .value{color:#eee;font-size:.95rem;overflow-wrap:anywhere}
-    .actions{display:flex;align-items:center;gap:12px;margin-top:28px}
-    button,.back{min-height:42px;padding:0 17px;border:1px solid rgba(255,255,255,.42);border-radius:5px;background:transparent;color:#fff;font:600 .78rem "DM Sans",sans-serif;letter-spacing:.06em;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
-    button{background:#f2f2f2;color:#080808;border-color:#f2f2f2}
-    button:hover{background:#d8d8d8}
-    .back:hover{background:rgba(255,255,255,.1)}
-    .notice{min-height:20px;margin:18px 0 0;color:#999;font-size:.8rem;line-height:1.5}
-    [hidden]{display:none!important}
-    @media(max-width:600px){.top-bar{height:60px;padding:0 20px}.top-logo{width:27px;height:27px}.panel{padding:30px 24px}}
-  </style>
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050505">
+<title>Settings | Nightfall</title><link rel="icon" type="image/png" href="./favicon.png?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('nightfall-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<style>
+:root{color-scheme:dark;--bg:#070707;--panel:#101010;--panel2:#151515;--text:#f4f4f4;--muted:#929292;--line:rgba(255,255,255,.12);--field:#090909;--button:#f1f1f1;--buttonText:#080808}
+:root[data-theme="light"]{color-scheme:light;--bg:#f3f3f3;--panel:#fff;--panel2:#f5f5f5;--text:#111;--muted:#666;--line:rgba(0,0,0,.13);--field:#fafafa;--button:#111;--buttonText:#fff}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}body{min-height:100vh}
+.top{height:66px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:0 5vw;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(16px)}
+.logo{width:30px;height:30px;object-fit:contain}.brand{color:var(--text);text-decoration:none;font:700 .9rem Manrope,sans-serif;letter-spacing:.12em}.home{margin-left:auto;color:var(--muted);text-decoration:none;font-size:.82rem}.home:hover{color:var(--text)}
+.layout{width:min(1100px,calc(100% - 40px));margin:56px auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:46px}
+.heading h1{font:600 2.2rem Manrope,sans-serif;letter-spacing:-.06em;margin:0 0 8px}.heading p{color:var(--muted);margin:0 0 28px;font-size:.9rem}
+.nav{display:grid;gap:5px;align-content:start}.nav button{height:44px;padding:0 14px;text-align:left;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--muted);font:500 .88rem "DM Sans";cursor:pointer}.nav button[aria-selected=true]{background:var(--panel2);border-color:var(--line);color:var(--text)}
+.content{min-width:0}.page{display:none}.page.active{display:block}.page h2{font:600 1.25rem Manrope,sans-serif;margin:0 0 7px}.intro{color:var(--muted);font-size:.88rem;margin:0 0 25px}
+.card{padding:24px;margin:0 0 16px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}.card h3{font-size:.95rem;margin:0 0 5px}.card p{color:var(--muted);font-size:.82rem;line-height:1.55;margin:0 0 18px}
+.field{margin:18px 0}.field label{display:block;margin:0 0 8px;font-size:.8rem;color:var(--muted)}input,select{width:100%;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:5px;background:var(--field);color:var(--text);font:inherit;outline:none}input:focus,select:focus{border-color:var(--muted)}input[readonly]{opacity:.65}
+.actions{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}button.primary,button.secondary{min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:5px;background:var(--button);color:var(--buttonText);font:600 .75rem "DM Sans";letter-spacing:.06em;cursor:pointer}button.secondary{background:transparent;color:var(--text)}button:disabled{opacity:.5;cursor:wait}
+.status{min-height:20px;color:var(--muted);font-size:.8rem;margin:12px 0 0;line-height:1.5}.danger{border-color:rgba(220,90,90,.35)}.danger button{border-color:rgba(220,90,90,.55);background:transparent;color:var(--text)}
+@media(max-width:720px){.layout{grid-template-columns:1fr;gap:22px;margin:35px auto}.heading p{margin-bottom:16px}.nav{display:flex;overflow-x:auto;padding-bottom:5px}.nav button{white-space:nowrap;padding:0 12px}.top{padding:0 20px}}
+</style></head>
 <body>
-  <header class="top-bar">
-    <img class="top-logo" src="./favicon.png?v=4" alt="">
-    <a class="top-brand" href="./">NIGHTFALL</a>
-  </header>
-  <main>
-    <section class="panel" aria-labelledby="settings-title">
-      <h1 id="settings-title">Settings</h1>
-      <p class="sub">Manage your Nightfall account.</p>
-      <div class="section">
-        <span class="label">Display name</span>
-        <div class="value" id="display-name">Loading…</div>
-      </div>
-      <div class="section">
-        <span class="label">Email</span>
-        <div class="value" id="email-address">Loading…</div>
-      </div>
-      <p class="notice" id="notice" role="status">Loading your account…</p>
-      <div class="actions" id="actions" hidden>
-        <button type="button" id="signout-button">SIGN OUT</button>
-        <a class="back" href="./">BACK HOME</a>
-      </div>
-    </section>
-  </main>
-  <script type="module">
-    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-    const client=createClient(
-      "https://ocqcfncqmrgpatzhrzei.supabase.co",
-      "sb_publishable_yECbyBdByfzDLc1Kwh88dQ_aiGZ4l0w"
-    );
-    const notice=document.getElementById('notice');
-    try{
-      const {data,error}=await client.auth.getSession();
-      if(error) throw error;
-      const user=data.session?.user;
-      if(!user){
-        window.location.replace('./signin.html');
-      }else{
-        document.getElementById('display-name').textContent=user.user_metadata?.display_name || 'Not set';
-        document.getElementById('email-address').textContent=user.email || 'Not available';
-        document.getElementById('actions').hidden=false;
-        notice.textContent='You are signed in to Nightfall.';
-      }
-    }catch(error){
-      notice.textContent='Could not load your account: '+(error?.message || 'Please refresh and try again.');
-    }
-    document.getElementById('signout-button').addEventListener('click',async()=>{
-      const button=document.getElementById('signout-button');
-      button.disabled=true;
-      notice.textContent='Signing out…';
-      const {error}=await client.auth.signOut();
-      if(error){
-        notice.textContent='Could not sign out: '+error.message;
-        button.disabled=false;
-        return;
-      }
-      window.location.replace('./');
-    });
-  </script>
-</body>
-</html>
+<header class="top"><img class="logo" src="./favicon.png?v=4" alt=""><a class="brand" href="./">NIGHTFALL</a><a class="home" href="./">Back to home ↗</a></header>
+<main class="layout">
+<aside><div class="heading"><h1>Settings</h1><p>Manage your account and preferences.</p></div>
+<nav class="nav" aria-label="Settings sections">
+<button type="button" data-page="profile" aria-selected="true">Profile</button>
+<button type="button" data-page="appearance" aria-selected="false">Appearance</button>
+<button type="button" data-page="security" aria-selected="false">Security</button>
+<button type="button" data-page="account" aria-selected="false">Account</button>
+</nav></aside>
+<div class="content">
+<section class="page active" id="page-profile"><h2>Profile</h2><p class="intro">Choose how you appear around Nightfall.</p>
+<div class="card"><h3>Personal details</h3><p>Your display name is shown on your Nightfall account.</p>
+<div class="field"><label for="display-name">Display name</label><input id="display-name" maxlength="40" placeholder="Your display name"></div>
+<div class="field"><label for="avatar-url">Profile image URL</label><input id="avatar-url" type="url" placeholder="https://example.com/image.png"><p>Paste a direct link to an image. Image uploads are not enabled yet.</p></div>
+<div class="actions"><button class="primary" id="save-profile">SAVE CHANGES</button></div><p class="status" id="profile-status" role="status"></p></div></section>
+<section class="page" id="page-appearance"><h2>Appearance</h2><p class="intro">Choose how Nightfall looks on this device.</p>
+<div class="card"><h3>Theme</h3><p>Your choice is saved in this browser and used across Nightfall pages.</p><div class="field"><label for="theme-choice">Color theme</label><select id="theme-choice"><option value="dark">Dark</option><option value="light">Light</option></select></div><p class="status" id="theme-status" role="status">Theme preference is saved automatically.</p></div></section>
+<section class="page" id="page-security"><h2>Security</h2><p class="intro">Keep your Nightfall account secure.</p>
+<div class="card"><h3>Change password</h3><p>Choose a new password for your account. Use at least 8 characters.</p>
+<div class="field"><label for="new-password">New password</label><input id="new-password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters"></div>
+<div class="field"><label for="confirm-password">Confirm new password</label><input id="confirm-password" type="password" autocomplete="new-password" minlength="8" placeholder="Enter it again"></div>
+<div class="actions"><button class="primary" id="save-password">UPDATE PASSWORD</button></div><p class="status" id="security-status" role="status"></p></div></section>
+<section class="page" id="page-account"><h2>Account</h2><p class="intro">Your sign-in details and account actions.</p>
+<div class="card"><h3>Email address</h3><p>This is the email address connected to your Nightfall account.</p><div class="field"><label for="account-email">Email</label><input id="account-email" readonly></div></div>
+<div class="card danger"><h3>Sign out</h3><p>Sign out of Nightfall on this device.</p><div class="actions"><button class="secondary" id="signout">SIGN OUT</button></div><p class="status" id="account-status" role="status"></p></div></section>
+</div></main>
+<script type="module">
+import{createClient}from'https://esm.sh/@supabase/supabase-js@2';
+const client=createClient("https://ocqcfncqmrgpatzhrzei.supabase.co","sb_publishable_yECbyBdByfzDLc1Kwh88dQ_aiGZ4l0w");
+const $=id=>document.getElementById(id);let user=null;
+document.querySelectorAll('.nav button').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('.nav button').forEach(item=>item.setAttribute('aria-selected',String(item===button)));
+ document.querySelectorAll('.page').forEach(page=>page.classList.toggle('active',page.id==='page-'+button.dataset.page));
+}));
+const theme=$('theme-choice');theme.value=document.documentElement.dataset.theme||'dark';
+theme.addEventListener('change',()=>{const value=theme.value;document.documentElement.dataset.theme=value;try{localStorage.setItem('nightfall-theme',value)}catch(e){}$('theme-status').textContent='Theme saved.';});
+try{
+ const{data,error}=await client.auth.getSession();if(error)throw error;user=data.session?.user;
+ if(!user){window.location.replace('./signin.html');}
+ else{$('display-name').value=user.user_metadata?.display_name||'';$('avatar-url').value=user.user_metadata?.avatar_url||'';$('account-email').value=user.email||'';}
+}catch(error){$('profile-status').textContent='Could not load account: '+(error?.message||'Please refresh.');}
+$('save-profile').addEventListener('click',async()=>{
+ const name=$('display-name').value.trim(),avatar=$('avatar-url').value.trim();
+ if(!name){$('profile-status').textContent='Please enter a display name.';return;}
+ if(avatar){try{const url=new URL(avatar);if(url.protocol!=='https:')throw new Error();}catch{$('profile-status').textContent='Please enter a valid HTTPS image URL.';return;}}
+ const button=$('save-profile');button.disabled=true;$('profile-status').textContent='Saving…';
+ const{data,error}=await client.auth.updateUser({data:{...user.user_metadata,display_name:name,avatar_url:avatar||null}});
+ button.disabled=false;
+ if(error){$('profile-status').textContent='Could not save: '+error.message;return;}
+ user=data.user;$('profile-status').textContent='Profile updated successfully.';
+});
+$('save-password').addEventListener('click',async()=>{
+ const password=$('new-password').value,confirm=$('confirm-password').value;
+ if(password.length<8){$('security-status').textContent='Your password must be at least 8 characters.';return;}
+ if(password!==confirm){$('security-status').textContent='The passwords do not match.';return;}
+ const button=$('save-password');button.disabled=true;$('security-status').textContent='Updating password…';
+ const{error}=await client.auth.updateUser({password});button.disabled=false;
+ if(error){$('security-status').textContent='Could not update password: '+error.message;return;}
+ $('new-password').value='';$('confirm-password').value='';$('security-status').textContent='Password updated successfully.';
+});
+$('signout').addEventListener('click',async()=>{
+ const button=$('signout');button.disabled=true;$('account-status').textContent='Signing out…';
+ const{error}=await client.auth.signOut();if(error){button.disabled=false;$('account-status').textContent='Could not sign out: '+error.message;return;}
+ window.location.replace('./');
+});
+</script></body></html>
