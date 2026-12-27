@@ -108,12 +108,11 @@
       });
     })();
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
     const SUPABASE_URL = "https://ocqcfncqmrgpatzhrzei.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_yECbyBdByfzDLc1Kwh88dQ_aiGZ4l0w";
-    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-
     const signinTab=document.getElementById('signin-tab');
     const createTab=document.getElementById('create-tab');
     const signinPanel=document.getElementById('signin-panel');
@@ -121,6 +120,12 @@
     const accountPanel=document.getElementById('account-panel');
     const accountLabel=document.getElementById('account-label');
     const switcher=document.querySelector('.switcher');
+    const signinForm=document.getElementById('signin-form');
+    const createForm=document.getElementById('create-form');
+    const signinNotice=document.getElementById('signin-notice');
+    const createNotice=document.getElementById('create-notice');
+    let supabase=null;
+
     function showPanel(mode){
       const isSignin=mode==='signin';
       signinPanel.hidden=!isSignin;
@@ -134,75 +139,81 @@
       signinPanel.hidden=signedIn || signinTab.getAttribute('aria-pressed')!=='true';
       createPanel.hidden=signedIn || createTab.getAttribute('aria-pressed')!=='true';
       accountPanel.hidden=!signedIn;
-      if(user){
-        accountLabel.textContent=user.user_metadata?.display_name || user.email || 'Your Nightfall account';
-      }
+      if(user) accountLabel.textContent=user.user_metadata?.display_name || user.email || 'Your Nightfall account';
     }
+
     signinTab.addEventListener('click',()=>showPanel('signin'));
     createTab.addEventListener('click',()=>showPanel('create'));
 
-    document.getElementById('signin-form').addEventListener('submit',async event=>{
+    signinForm.addEventListener('submit',async event=>{
       event.preventDefault();
-      const form=event.currentTarget;
-      const notice=document.getElementById('signin-notice');
-      const button=form.querySelector('button[type="submit"]');
+      const button=signinForm.querySelector('button[type="submit"]');
+      if(!supabase){signinNotice.textContent='Sign-in is still connecting. Please try again in a moment.';return;}
       button.disabled=true;
-      notice.textContent='Signing in…';
-      const {data,error}=await supabase.auth.signInWithPassword({
-        email:form.elements.email.value.trim(),
-        password:form.elements.password.value
-      });
-      button.disabled=false;
-      if(error){notice.textContent=error.message;return;}
-      notice.textContent='Signed in successfully.';
-      window.location.replace('./');
+      signinNotice.textContent='Signing in…';
+      try{
+        const {error}=await supabase.auth.signInWithPassword({
+          email:signinForm.elements.email.value.trim(),
+          password:signinForm.elements.password.value
+        });
+        if(error){signinNotice.textContent=error.message;return;}
+        signinNotice.textContent='Signed in successfully. Returning home…';
+        window.location.assign('./');
+      }catch(error){
+        signinNotice.textContent='Sign-in failed: '+(error?.message || 'Please try again.');
+      }finally{button.disabled=false;}
     });
 
-    document.getElementById('create-form').addEventListener('submit',async event=>{
+    createForm.addEventListener('submit',async event=>{
       event.preventDefault();
-      const form=event.currentTarget;
-      const notice=document.getElementById('create-notice');
-      const button=form.querySelector('button[type="submit"]');
-      if(form.elements.password.value!==form.elements.confirm.value){
-        notice.textContent='Your passwords do not match.';
+      const button=createForm.querySelector('button[type="submit"]');
+      if(!supabase){createNotice.textContent='Account service is still connecting. Please try again in a moment.';return;}
+      if(createForm.elements.password.value!==createForm.elements.confirm.value){
+        createNotice.textContent='Your passwords do not match.';
         return;
       }
       button.disabled=true;
-      notice.textContent='Creating your account…';
-      const {data,error}=await supabase.auth.signUp({
-        email:form.elements.email.value.trim(),
-        password:form.elements.password.value,
-        options:{data:{display_name:form.elements.name.value.trim()}}
-      });
-      button.disabled=false;
-      if(error){notice.textContent=error.message;return;}
-      if(data.session && data.user){
-        notice.textContent='Your account was created successfully.';
-        window.location.replace('./');
-      }else{
-        notice.textContent='Account created. Check your Supabase email-confirmation setting if you were not signed in automatically.';
-      }
+      createNotice.textContent='Creating your account…';
+      try{
+        const {data,error}=await supabase.auth.signUp({
+          email:createForm.elements.email.value.trim(),
+          password:createForm.elements.password.value,
+          options:{data:{display_name:createForm.elements.name.value.trim()}}
+        });
+        if(error){createNotice.textContent=error.message;return;}
+        if(data.session && data.user){
+          createNotice.textContent='Account created. Returning home…';
+          window.location.assign('./');
+        }else{
+          createNotice.textContent='Account created, but no session was returned. Check that email confirmation is disabled in Supabase.';
+        }
+      }catch(error){
+        createNotice.textContent='Account creation failed: '+(error?.message || 'Please try again.');
+      }finally{button.disabled=false;}
     });
 
     document.getElementById('signout-button').addEventListener('click',async()=>{
+      if(!supabase)return;
       const {error}=await supabase.auth.signOut();
       if(error){accountLabel.textContent=error.message;return;}
       accountPanel.hidden=true;
       switcher.hidden=false;
       showPanel('signin');
-      document.getElementById('signin-notice').textContent='You have been signed out.';
+      signinNotice.textContent='You have been signed out.';
     });
 
-    supabase.auth.onAuthStateChange((_event,session)=>{
-      showAccount(session?.user || null);
-    });
-    supabase.auth.getSession().then(({data,error})=>{
-      if(error){
-        document.getElementById('signin-notice').textContent='Could not check your session: '+error.message;
-        return;
-      }
-      showAccount(data.session?.user || null);
-    });
+    try{
+      supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+      supabase.auth.onAuthStateChange((_event,session)=>showAccount(session?.user || null));
+      const {data,error}=await supabase.auth.getSession();
+      if(error) signinNotice.textContent='Could not check your session: '+error.message;
+      showAccount(data?.session?.user || null);
+      if(!error) signinNotice.textContent='Enter your email and password to sign in.';
+      createNotice.textContent='Create your Nightfall account.';
+    }catch(error){
+      signinNotice.textContent='Could not load the account service. Refresh the page and try again.';
+      createNotice.textContent='Could not load the account service. Refresh the page and try again.';
+    }
   </script>
 </body>
 </html>
