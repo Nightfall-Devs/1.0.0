@@ -65,10 +65,26 @@
       const accountLink = document.getElementById('account-link');
       if (!window.supabase) return;
       const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+      const defaultAvatar = accountLink.innerHTML;
       function updateHeader(session) {
-        const signedIn = Boolean(session?.user);
+        const user = session?.user;
+        const signedIn = Boolean(user);
         signInLink.hidden = signedIn;
         accountLink.hidden = !signedIn;
+
+        const avatarUrl = user?.user_metadata?.avatar_url;
+        if (signedIn && avatarUrl) {
+          const image = document.createElement('img');
+          image.src = avatarUrl;
+          image.alt = '';
+          image.referrerPolicy = 'no-referrer';
+          image.onerror = () => {
+            accountLink.innerHTML = defaultAvatar;
+          };
+          accountLink.replaceChildren(image);
+        } else {
+          accountLink.innerHTML = defaultAvatar;
+        }
       }
       client.auth.onAuthStateChange((_event, session) => updateHeader(session));
       client.auth.getSession().then(({data}) => updateHeader(data.session));
