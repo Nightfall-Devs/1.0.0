@@ -21,13 +21,7 @@
     .glow{position:absolute;width:min(65vw,760px);aspect-ratio:1;left:50%;top:47%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(220,220,220,.09),transparent 68%);filter:blur(20px)}
     main{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:24px}
     .hero{width:100%;text-align:center}
-    h1{margin:0;font:500 clamp(3.6rem,12.3vw,10rem)/.95 "Manrope",sans-serif;letter-spacing:-.085em;white-space:nowrap;color:#fff;text-shadow:0 8px 60px rgba(255,255,255,.09);animation:title-reveal 1.35s cubic-bezier(.2,.75,.25,1) both}
-    @keyframes title-reveal{
-      0%{opacity:.45;filter:blur(3px);transform:scale(.985);text-shadow:0 0 8px rgba(255,255,255,.12)}
-      55%{opacity:.9;filter:blur(1px);transform:scale(1.005)}
-      100%{opacity:1;filter:blur(0);transform:scale(1);text-shadow:0 8px 60px rgba(255,255,255,.09)}
-    }
-    @media(prefers-reduced-motion:reduce){h1{animation:none;opacity:1;filter:none;transform:none}}
+    h1{margin:0;font:500 clamp(3.6rem,12.3vw,10rem)/.95 "Manrope",sans-serif;letter-spacing:-.085em;white-space:nowrap;color:#fff;text-shadow:0 8px 60px rgba(255,255,255,.09)}
     .bottom-bar{position:fixed;z-index:2;left:0;right:0;bottom:0;min-height:64px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid rgba(255,255,255,.12);background:rgba(5,5,5,.58);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:.78rem;letter-spacing:.04em}
     .social-links{display:flex;align-items:center;gap:26px}
     .bottom-bar a{color:rgba(255,255,255,.72);text-decoration:none;transition:color .2s ease}
