@@ -32,6 +32,8 @@
     .back{display:block;margin-top:24px;color:#aaa;text-align:center;text-decoration:none;font-size:.82rem}
     .back:hover{color:#fff}
     [hidden]{display:none!important}
+    .account-status{padding:18px 0;text-align:center;color:#ccc;line-height:1.6}
+    .signout{display:block;margin:18px auto 0;padding:10px 18px;border:1px solid rgba(255,255,255,.4);border-radius:5px;background:transparent;color:#fff;font:600 .78rem "DM Sans",sans-serif;letter-spacing:.06em;cursor:pointer}
     @media(max-width:600px){.top-bar{height:60px;padding:0 20px}.top-logo{width:27px;height:27px}.panel{padding:30px 24px}}
   </style>
 </head>
@@ -46,6 +48,12 @@
         <button type="button" id="signin-tab" aria-pressed="true">SIGN IN</button>
         <button type="button" id="create-tab" aria-pressed="false">CREATE ACCOUNT</button>
       </div>
+
+      <section id="account-panel" class="account-status" hidden aria-live="polite">
+        <h1>You’re signed in.</h1>
+        <p id="account-label"></p>
+        <button type="button" class="signout" id="signout-button">SIGN OUT</button>
+      </section>
 
       <section id="signin-panel" aria-labelledby="signin-title">
         <h1 id="signin-title">Welcome back.</h1>
@@ -79,11 +87,19 @@
       <a class="back" href="./">← Back to home</a>
     </section>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    const SUPABASE_URL = "https://ocqcfncqmrgpatzhrzei.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_yECbyBdByfzDLc1Kwh88dQ_aiGZ4l0w";
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
     const signinTab=document.getElementById('signin-tab');
     const createTab=document.getElementById('create-tab');
     const signinPanel=document.getElementById('signin-panel');
     const createPanel=document.getElementById('create-panel');
+    const accountPanel=document.getElementById('account-panel');
+    const accountLabel=document.getElementById('account-label');
+    const switcher=document.querySelector('.switcher');
     function showPanel(mode){
       const isSignin=mode==='signin';
       signinPanel.hidden=!isSignin;
@@ -91,21 +107,80 @@
       signinTab.setAttribute('aria-pressed',String(isSignin));
       createTab.setAttribute('aria-pressed',String(!isSignin));
     }
+    function showAccount(user){
+      const signedIn=Boolean(user);
+      switcher.hidden=signedIn;
+      signinPanel.hidden=signedIn || signinTab.getAttribute('aria-pressed')!=='true';
+      createPanel.hidden=signedIn || createTab.getAttribute('aria-pressed')!=='true';
+      accountPanel.hidden=!signedIn;
+      if(user){
+        accountLabel.textContent=user.user_metadata?.display_name || user.email || 'Your Nightfall account';
+      }
+    }
     signinTab.addEventListener('click',()=>showPanel('signin'));
     createTab.addEventListener('click',()=>showPanel('create'));
-    document.getElementById('signin-form').addEventListener('submit',event=>{
+
+    document.getElementById('signin-form').addEventListener('submit',async event=>{
       event.preventDefault();
-      document.getElementById('signin-notice').textContent='Sign-in is not available yet. Account authentication still needs to be set up.';
+      const form=event.currentTarget;
+      const notice=document.getElementById('signin-notice');
+      const button=form.querySelector('button[type="submit"]');
+      button.disabled=true;
+      notice.textContent='Signing in…';
+      const {data,error}=await supabase.auth.signInWithPassword({
+        email:form.elements.email.value.trim(),
+        password:form.elements.password.value
+      });
+      button.disabled=false;
+      if(error){notice.textContent=error.message;return;}
+      notice.textContent='Signed in successfully.';
+      showAccount(data.user);
     });
-    document.getElementById('create-form').addEventListener('submit',event=>{
+
+    document.getElementById('create-form').addEventListener('submit',async event=>{
       event.preventDefault();
       const form=event.currentTarget;
       const notice=document.getElementById('create-notice');
+      const button=form.querySelector('button[type="submit"]');
       if(form.elements.password.value!==form.elements.confirm.value){
         notice.textContent='Your passwords do not match.';
         return;
       }
-      notice.textContent='Account creation is not available yet. Authentication still needs to be set up.';
+      button.disabled=true;
+      notice.textContent='Creating your account…';
+      const {data,error}=await supabase.auth.signUp({
+        email:form.elements.email.value.trim(),
+        password:form.elements.password.value,
+        options:{data:{display_name:form.elements.name.value.trim()}}
+      });
+      button.disabled=false;
+      if(error){notice.textContent=error.message;return;}
+      if(data.session && data.user){
+        notice.textContent='Your account was created successfully.';
+        showAccount(data.user);
+      }else{
+        notice.textContent='Account created. Check your Supabase email-confirmation setting if you were not signed in automatically.';
+      }
+    });
+
+    document.getElementById('signout-button').addEventListener('click',async()=>{
+      const {error}=await supabase.auth.signOut();
+      if(error){accountLabel.textContent=error.message;return;}
+      accountPanel.hidden=true;
+      switcher.hidden=false;
+      showPanel('signin');
+      document.getElementById('signin-notice').textContent='You have been signed out.';
+    });
+
+    supabase.auth.onAuthStateChange((_event,session)=>{
+      showAccount(session?.user || null);
+    });
+    supabase.auth.getSession().then(({data,error})=>{
+      if(error){
+        document.getElementById('signin-notice').textContent='Could not check your session: '+error.message;
+        return;
+      }
+      showAccount(data.session?.user || null);
     });
   </script>
 </body>
