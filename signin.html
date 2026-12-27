@@ -87,6 +87,27 @@
       <a class="back" href="./">← Back to home</a>
     </section>
   </main>
+  <script>
+    // Keep the account tabs usable even if the authentication library is still loading.
+    (() => {
+      const signInTab = document.getElementById('signin-tab');
+      const createTab = document.getElementById('create-tab');
+      const signInPanel = document.getElementById('signin-panel');
+      const createPanel = document.getElementById('create-panel');
+      signInTab.addEventListener('click', () => {
+        signInPanel.hidden = false;
+        createPanel.hidden = true;
+        signInTab.setAttribute('aria-pressed', 'true');
+        createTab.setAttribute('aria-pressed', 'false');
+      });
+      createTab.addEventListener('click', () => {
+        signInPanel.hidden = true;
+        createPanel.hidden = false;
+        signInTab.setAttribute('aria-pressed', 'false');
+        createTab.setAttribute('aria-pressed', 'true');
+      });
+    })();
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     const SUPABASE_URL = "https://ocqcfncqmrgpatzhrzei.supabase.co";
