@@ -56,6 +56,24 @@
     </nav>
     <span class="copyright">© 2026 Nightfall</span>
   </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (() => {
+      const SUPABASE_URL = "https://ocqcfncqmrgpatzhrzei.supabase.co";
+      const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_yECbyBdByfzDLc1Kwh88dQ_aiGZ4l0w";
+      const signInLink = document.getElementById('sign-in-link');
+      const accountLink = document.getElementById('account-link');
+      if (!window.supabase) return;
+      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+      function updateHeader(session) {
+        const signedIn = Boolean(session?.user);
+        signInLink.hidden = signedIn;
+        accountLink.hidden = !signedIn;
+      }
+      client.auth.onAuthStateChange((_event, session) => updateHeader(session));
+      client.auth.getSession().then(({data}) => updateHeader(data.session));
+    })();
+  </script>
   <script>
     (() => {
       const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');
