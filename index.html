@@ -20,7 +20,12 @@
     main{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:24px}
     .hero{width:100%;text-align:center}
     h1{margin:0;font:500 clamp(3.6rem,12.3vw,10rem)/.95 "Manrope",sans-serif;letter-spacing:-.085em;white-space:nowrap;color:#ffffff;text-shadow:0 8px 60px rgba(255,255,255,.09)}
-    @media(max-width:600px){main{padding:20px}h1{font-size:clamp(3.25rem,13vw,5.4rem);letter-spacing:-.08em}}
+    .bottom-bar{position:fixed;z-index:2;left:0;right:0;bottom:0;min-height:64px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid rgba(255,255,255,.12);background:rgba(5,5,5,.58);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:.78rem;letter-spacing:.04em}
+    .social-links{display:flex;align-items:center;gap:26px}
+    .bottom-bar a{color:rgba(255,255,255,.72);text-decoration:none;transition:color .2s ease}
+    .bottom-bar a:hover,.bottom-bar a:focus-visible{color:#fff}
+    .copyright{color:rgba(255,255,255,.48);white-space:nowrap}
+    @media(max-width:600px){main{padding:20px 20px 84px}h1{font-size:clamp(3.25rem,13vw,5.4rem);letter-spacing:-.08em}.bottom-bar{min-height:60px;padding:0 20px;font-size:.7rem}.social-links{gap:16px}}
     @media(max-width:360px){h1{font-size:3rem}}
     @media(max-height:600px){h1{font-size:clamp(3rem,10vh,6rem)}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
@@ -33,6 +38,13 @@
       <h1 id="page-title">NIGHTFALL</h1>
     </section>
   </main>
+  <footer class="bottom-bar" aria-label="Footer">
+    <nav class="social-links" aria-label="Social media">
+      <a href="https://www.youtube.com/@Nightfall-Devs" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://www.tiktok.com/@nightfall.devs" target="_blank" rel="noopener noreferrer">TikTok</a>
+    </nav>
+    <span class="copyright">© 2026 Nightfall</span>
+  </footer>
   <script>
     (() => {
       const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');
