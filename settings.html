@@ -32,7 +32,6 @@
 <section class="page active" id="page-profile"><h2>Profile</h2><p class="intro">Choose how you appear around Nightfall.</p>
 <div class="card"><h3>Personal details</h3><p>Your display name is shown on your Nightfall account.</p>
 <div class="field"><label for="display-name">Display name</label><input id="display-name" maxlength="40" placeholder="Your display name"></div>
-<div class="field"><label for="profile-status-text">Status</label><input id="profile-status-text" maxlength="60" placeholder="What are you up to?"></div>
 <div class="field"><label for="profile-bio">About me</label><textarea id="profile-bio" maxlength="190" placeholder="Tell people a little about yourself." style="width:100%;min-height:100px;padding:12px;border:1px solid var(--line);border-radius:5px;background:var(--field);color:var(--text);font:inherit;resize:vertical"></textarea></div>
 <div class="avatar-row"><img class="avatar-preview" id="avatar-preview" alt="Profile picture preview"><div><strong style="font-size:.85rem">Profile picture</strong><p class="hint">Upload an image from your device (PNG, JPG, GIF or WebP; max 5 MB).</p></div></div>
 <div class="field"><label for="avatar-file">Upload image</label><input class="upload-input" id="avatar-file" type="file" accept="image/png,image/jpeg,image/gif,image/webp"></div>
@@ -60,7 +59,7 @@ document.querySelectorAll('.nav button').forEach(button=>button.addEventListener
 try{
  const{data,error}=await client.auth.getSession();if(error)throw error;user=data.session?.user;
  if(!user){window.location.replace('./signin.html');}
- else{$('display-name').value=user.user_metadata?.display_name||'';$('profile-status-text').value=user.user_metadata?.status||'';$('profile-bio').value=user.user_metadata?.bio||'';$('avatar-url').value=user.user_metadata?.avatar_url||'';showAvatar(user.user_metadata?.avatar_url);$('account-email').value=user.email||'';}
+ else{$('display-name').value=user.user_metadata?.display_name||'';$('profile-bio').value=user.user_metadata?.bio||'';$('avatar-url').value=user.user_metadata?.avatar_url||'';showAvatar(user.user_metadata?.avatar_url);$('account-email').value=user.email||'';}
 }catch(error){$('profile-status').textContent='Could not load account: '+(error?.message||'Please refresh.');}
 $('avatar-file').addEventListener('change',()=>{
  const file=$('avatar-file').files?.[0];if(!file)return;
@@ -69,7 +68,7 @@ $('avatar-file').addEventListener('change',()=>{
 });
 $('avatar-url').addEventListener('input',()=>{const value=$('avatar-url').value.trim();if(value){try{const url=new URL(value);if(url.protocol==='https:')showAvatar(value)}catch{}}});
 $('save-profile').addEventListener('click',async()=>{
- const name=$('display-name').value.trim(),statusText=$('profile-status-text').value.trim(),bio=$('profile-bio').value.trim(),avatar=$('avatar-url').value.trim(),file=$('avatar-file').files?.[0];
+ const name=$('display-name').value.trim(),bio=$('profile-bio').value.trim(),avatar=$('avatar-url').value.trim(),file=$('avatar-file').files?.[0];
  if(!name){$('profile-status').textContent='Please enter a display name.';return;}
  if(avatar){try{const url=new URL(avatar);if(url.protocol!=='https:')throw new Error();}catch{$('profile-status').textContent='Please enter a valid HTTPS image URL.';return;}}
  if(file&&(!['image/png','image/jpeg','image/gif','image/webp'].includes(file.type)||file.size>5*1024*1024)){$('profile-status').textContent='Choose an image under 5 MB in PNG, JPG, GIF or WebP format.';return;}
@@ -84,9 +83,9 @@ $('save-profile').addEventListener('click',async()=>{
    const{data:publicData}=client.storage.from('avatars').getPublicUrl(path);
    finalAvatar=publicData.publicUrl;
   }
-  const{data,error}=await client.auth.updateUser({data:{...user.user_metadata,display_name:name,status:statusText,bio,avatar_url:finalAvatar}});
+  const{data,error}=await client.auth.updateUser({data:{...user.user_metadata,display_name:name,bio,avatar_url:finalAvatar}});
   if(error)throw error;
-  user=data.user;const{error:chatProfileError}=await client.from('chat_profiles').upsert({id:user.id,display_name:name,status:statusText,bio,avatar_url:finalAvatar},{onConflict:'id'});if(chatProfileError)throw chatProfileError;$('avatar-url').value=finalAvatar||'';showAvatar(finalAvatar);$('avatar-file').value='';
+  user=data.user;const{error:chatProfileError}=await client.from('chat_profiles').upsert({id:user.id,display_name:name,bio,avatar_url:finalAvatar},{onConflict:'id'});if(chatProfileError)throw chatProfileError;$('avatar-url').value=finalAvatar||'';showAvatar(finalAvatar);$('avatar-file').value='';
   $('profile-status').textContent='Profile updated successfully.';
  }catch(error){$('profile-status').textContent='Could not save profile: '+(error?.message||'Please try again.');}
  finally{button.disabled=false;}
