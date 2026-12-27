@@ -49,13 +49,13 @@
         const x=w*(.55+Math.random()*.5);
         const y=-20+Math.random()*h*.38;
         const speed=7+Math.random()*5;
-        shooters.push({x,y,vx:-speed*.82,vy:speed*.82,len:110+Math.random()*110,life:0,max:38+Math.random()*24});
+        shooters.push({x,y,vx:-speed*.82,vy:speed*.82,len:190+Math.random()*190,life:0,max:48+Math.random()*28});
       }
       function draw(t){
         ctx.clearRect(0,0,w,h);
         for(const s of stars){const pulse=reduced?1:.8+Math.sin(t*s.s+s.p)*.2;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fillStyle='rgba(235,235,235,'+(s.a*pulse)+')';ctx.fill()}
         if(!reduced){
-          if(t-lastMeteor>1100+Math.random()*1700){addShooter();lastMeteor=t}
+          if(t-lastMeteor>350+Math.random()*650){addShooter();lastMeteor=t}
           for(let i=shooters.length-1;i>=0;i--){
             const m=shooters[i],fade=Math.min(1,m.life/5,(m.max-m.life)/9);
             const scale=m.len/Math.max(Math.abs(m.vx),Math.abs(m.vy),1);
@@ -63,8 +63,8 @@
             const gradient=ctx.createLinearGradient(m.x,m.y,tailX,tailY);
             gradient.addColorStop(0,'rgba(255,255,255,'+(Math.max(0,fade)*.95)+')');
             gradient.addColorStop(1,'rgba(255,255,255,0)');
-            ctx.strokeStyle=gradient;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(m.x,m.y);ctx.lineTo(tailX,tailY);ctx.stroke();
-            ctx.fillStyle='rgba(255,255,255,'+(Math.max(0,fade)*.95)+')';ctx.beginPath();ctx.arc(m.x,m.y,1.5,0,Math.PI*2);ctx.fill();
+            ctx.strokeStyle=gradient;ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(m.x,m.y);ctx.lineTo(tailX,tailY);ctx.stroke();
+            ctx.fillStyle='rgba(255,255,255,'+(Math.max(0,fade)*.95)+')';ctx.beginPath();ctx.arc(m.x,m.y,2.4,0,Math.PI*2);ctx.fill();
             m.x+=m.vx;m.y+=m.vy;m.life++;
             if(m.life>m.max||m.x<-220||m.y>h+220)shooters.splice(i,1);
           }
