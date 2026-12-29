@@ -53,7 +53,22 @@ Deno.serve(async (req: Request) => {
     const isGeneral = roomName === "general";
     const dmMatch = /^dm:([0-9a-f-]{36}):([0-9a-f-]{36})$/i.exec(roomName);
     const isAllowedDm = !!dmMatch && [dmMatch[1].toLowerCase(), dmMatch[2].toLowerCase()].includes(userId);
-    if (!isGeneral && !isAllowedDm) {
+    const groupMatch = /^group:([0-9a-f-]{36})$/i.exec(roomName);
+    let isAllowedGroup = false;
+    if (groupMatch) {
+      const { data: membership, error: membershipError } = await authClient
+        .from("chat_group_members")
+        .select("group_id")
+        .eq("group_id", groupMatch[1])
+        .eq("user_id", userId)
+        .maybeSingle();
+      if (membershipError) {
+        console.error("Group call membership check failed:", membershipError);
+        return reply({ error: "Could not verify group membership." }, 500);
+      }
+      isAllowedGroup = !!membership;
+    }
+    if (!isGeneral && !isAllowedDm && !isAllowedGroup) {
       return reply({ error: "You do not have access to this conversation's call." }, 403);
     }
 
